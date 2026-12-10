@@ -1,0 +1,17 @@
+# Python virtual environment (large, never upload)
+venv/
+__pycache__/
+*.pyc
+
+# Hugging Face model cache, if it ends up inside the project
+.cache/
+models/
+
+# Editor / OS junk
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# Test cache
+.pytest_cache/
