@@ -1,0 +1,6 @@
+{
+  "threshold": 0.0001,
+  "tuned_on": "deepset_train",
+  "train_TPR": 0.6502,
+  "train_FPR": 0.035
+}

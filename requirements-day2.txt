@@ -1,0 +1,6 @@
+# InjectionGate - Day 2 extras (install after requirements.txt)
+fastapi
+uvicorn
+streamlit
+pytest
+httpx

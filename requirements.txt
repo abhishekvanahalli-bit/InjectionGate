@@ -1,0 +1,11 @@
+# InjectionGate - libraries for the app, the evaluation scripts and Streamlit Cloud.
+# The extra index gives the small CPU-only build of torch (no GPU libraries),
+# which keeps installs fast and fits the free Streamlit Community Cloud.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+transformers>=4.40
+datasets
+pandas
+sentencepiece
+protobuf
+streamlit

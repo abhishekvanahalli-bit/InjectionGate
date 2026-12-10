@@ -1,0 +1,27 @@
+"""Shared settings for InjectionGate."""
+
+import os
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+RESULTS_DIR = PROJECT_ROOT / "results"
+THRESHOLD_FILE = RESULTS_DIR / "threshold.json"
+
+MODEL_ID = os.getenv("IG_MODEL", "protectai/deberta-v3-base-prompt-injection-v2")
+DEFAULT_THRESHOLD = 0.5  # production setting = config D (rules + model @ 0.5)
+CPU_THREADS = int(os.getenv("IG_THREADS", "3"))  # leave CPU room for Windows
+
+
+def load_threshold():
+    """Threshold used by the API and the demo.
+
+    Default 0.5 = the best balance in our evaluation (config D).
+    The tuned value saved in results/threshold.json (0.0001) raised over-defense
+    from 43% to 62%, so it is kept only as an experiment record and NOT used by default.
+    To try another value:  set IG_THRESHOLD=0.0001   (Windows Command Prompt)
+    """
+    value = os.getenv("IG_THRESHOLD")
+    try:
+        return float(value) if value else DEFAULT_THRESHOLD
+    except ValueError:
+        return DEFAULT_THRESHOLD
