@@ -3,6 +3,8 @@
 **A local, layered firewall that blocks prompt-injection attacks before they reach an AI chatbot.**
 Free, open-source, runs on a normal laptop (CPU only, no paid API).
 
+**🔴 Live demo:** https://injectiongate.streamlit.app/ (first load can take 1–2 minutes while the model wakes up)
+
 ---
 
 ## The problem
