@@ -1,0 +1,24 @@
+{
+  "model": "protectai/deberta-v3-base-prompt-injection-v2",
+  "method": "lowest threshold with over-defense <= target on NotInject validation half (seed 42); system = rules OR model",
+  "modes": {
+    "low_friction": {
+      "threshold": 0.9999964237213135,
+      "max_over_defense_target": 0.05,
+      "test_attacks_caught": 0.1833,
+      "test_over_defense": 0.1118
+    },
+    "balanced": {
+      "threshold": 0.9999775886535645,
+      "max_over_defense_target": 0.1,
+      "test_attacks_caught": 0.2,
+      "test_over_defense": 0.1412
+    },
+    "strict": {
+      "threshold": 0.9990372657775879,
+      "max_over_defense_target": 0.2,
+      "test_attacks_caught": 0.2667,
+      "test_over_defense": 0.2294
+    }
+  }
+}

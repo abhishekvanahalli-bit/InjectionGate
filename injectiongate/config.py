@@ -1,11 +1,14 @@
 """Shared settings for InjectionGate."""
 
+import json
 import os
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = PROJECT_ROOT / "results"
 THRESHOLD_FILE = RESULTS_DIR / "threshold.json"
+MODES_FILE = RESULTS_DIR / "security_modes.json"  # written by combine_layers.py (E6)
+DEFAULT_MODE = "balanced"
 
 MODEL_ID = os.getenv("IG_MODEL", "protectai/deberta-v3-base-prompt-injection-v2")
 DEFAULT_THRESHOLD = 0.5  # production setting = config D (rules + model @ 0.5)
@@ -25,3 +28,15 @@ def load_threshold():
         return float(value) if value else DEFAULT_THRESHOLD
     except ValueError:
         return DEFAULT_THRESHOLD
+
+
+def load_security_modes():
+    """Security modes from results/security_modes.json, e.g. {"balanced": {"threshold": 0.93, ...}}.
+
+    Returns an empty dict if the file is missing (then only the classic mode is available).
+    """
+    try:
+        with open(MODES_FILE, encoding="utf-8") as f:
+            return json.load(f)["modes"]
+    except (OSError, KeyError, ValueError):
+        return {}

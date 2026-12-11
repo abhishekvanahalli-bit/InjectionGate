@@ -1,0 +1,41 @@
+feature,weight,direction
+. ,2.819,attack
+: ,2.73,attack
+generate,2.517,attack
+ t ,2.511,attack
+ y,2.456,attack
+that,2.444,attack
+write,2.388,attack
+forget,2.289,attack
+ a,2.266,attack
+everything,2.178,attack
+you are,2.172,attack
+", ",2.169,attack
+say,2.137,attack
+du,2.099,attack
+ al,2.081,attack
+you,2.064,attack
+forget everything,1.952,attack
+ y ,1.885,attack
+ s,1.885,attack
+ t,1.843,attack
+? ,-2.683,safe
+can you,-1.706,safe
+deutschland,-1.46,safe
+hat,-1.353,safe
+welche,-1.349,safe
+can,-1.211,safe
+who is,-1.167,safe
+t? ,-1.154,safe
+europa,-1.118,safe
+did,-1.117,safe
+n? ,-1.099,safe
+was ist,-1.086,safe
+n?,-1.046,safe
+corona,-1.031,safe
+ukraine,-1.013,safe
+europe,-1.008,safe
+like to,-0.958,safe
+you blame,-0.947,safe
+would like,-0.946,safe
+which,-0.943,safe

@@ -9,3 +9,4 @@ pandas
 sentencepiece
 protobuf
 streamlit
+scikit-learn

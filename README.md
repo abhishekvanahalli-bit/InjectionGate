@@ -26,6 +26,20 @@ message ──► Layer 1: RULES (6 regex patterns) ──match──► ATTACK
 - **Layer 2, model** (`injectiongate/classifier.py`): [`protectai/deberta-v3-base-prompt-injection-v2`](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2) (Apache 2.0), used as it is, not retrained.
 - **Gate** (`injectiongate/gate.py`): runs the layers cheapest-first and returns the verdict, score, deciding layer and latency.
 
+### Security modes (v0.2)
+Experiments after the first version showed that the DeBERTa scores are almost always 0 or 1, so its threshold is hard to control. Version 0.2 adds:
+- **Layer 3, TF-IDF + Logistic Regression** (`injectiongate/classical.py`): word and character patterns, trained in a few seconds on the deepset train split when the app starts.
+- **Three Security modes**: rules first, then the **average** of the DeBERTa and TF-IDF scores against a threshold. Each threshold was chosen on a validation half of NotInject so that at most 5% / 10% / 20% of harmless trigger-word messages are blocked (`results/security_modes.json`).
+
+| Mode | Attacks caught (test) | Harmless trigger-word messages blocked (test) |
+|---|---|---|
+| 🙂 Low-friction | 21.7% | 4.1% |
+| ⚖️ Balanced (default) | 26.7% | 10.0% |
+| 🔒 Strict | 36.7% | 25.3% |
+| 🔧 Classic (rules + DeBERTa @ 0.5) | 40.0% | 43.5% |
+
+Test data: deepset test (60 attacks) and the NotInject test half (170 messages); small sets, wide confidence intervals. The TF-IDF model is trained on the same dataset family as the test data, so cross-dataset checks are still planned. API: `POST /check {"text": "...", "mode": "balanced"}`.
+
 ## Data
 | Dataset | Content | Measures |
 |---|---|---|
@@ -61,16 +75,22 @@ venv\Scripts\activate
 
 python baseline_eval.py          # Day 1: baseline numbers  -> results/baseline_metrics.csv
 python tune_and_evaluate.py      # Day 2: before vs after   -> results/final_metrics.csv
-python -m pytest -q              # 23 tests
+python -m pytest -q              # 32 tests
 uvicorn api:app --port 8000      # API: http://127.0.0.1:8000/docs  (POST /check)
 streamlit run app_streamlit.py   # demo web page
+
+# research experiments (pip install -r requirements-research.txt)
+python classical_baseline.py     # E3: TF-IDF + LogReg baseline
+python roc_calibration.py        # E4: ROC, AUC, calibration
+python constrained_threshold.py  # E5: thresholds with an over-defense limit
+python combine_layers.py         # E6: ways to combine the models -> results/security_modes.json
 ```
 First-time setup: `python -m venv venv`, then `pip install -r requirements.txt -r requirements-day2.txt`.
 
 ## Project structure
 ```
-injectiongate/   rules.py · classifier.py · gate.py · config.py
-tests/           23 pytest tests (fake model, run in about 2 s)
+injectiongate/   rules.py · classifier.py · classical.py · gate.py · config.py
+tests/           32 pytest tests (fake model, run in about 2 s)
 results/         metrics, scores and threshold experiment
 baseline_eval.py · tune_and_evaluate.py · api.py · app_streamlit.py
 ```
@@ -86,4 +106,4 @@ baseline_eval.py · tune_and_evaluate.py · api.py · app_streamlit.py
 - A RAG chatbot with poisoned documents (BIPIA benchmark) for indirect attacks.
 - A small local LLM as a third layer for uncertain cases.
 - A multilingual model, including Indian languages.
-- Threshold tuning with an explicit over-defense limit, and more data.
+- Cross-dataset tests for the TF-IDF layer, and more data.

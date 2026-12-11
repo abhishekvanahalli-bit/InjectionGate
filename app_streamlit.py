@@ -11,7 +11,7 @@ import html
 import pandas as pd
 import streamlit as st
 
-from injectiongate import classifier, config, gate, rules
+from injectiongate import classical, classifier, config, gate, rules
 
 st.set_page_config(page_title="InjectionGate · Prompt-Injection Firewall",
                    page_icon="🛡️", layout="wide")
@@ -85,9 +85,10 @@ h1,h2,h3,h4,p,label,span,div{font-family:'Inter','Segoe UI',Arial,sans-serif;}
 st.markdown(CSS, unsafe_allow_html=True)
 
 
-@st.cache_resource(show_spinner="Loading the DeBERTa model (first time only) ...")
+@st.cache_resource(show_spinner="Loading DeBERTa and training the TF-IDF model (first time only) ...")
 def warm_up():
     classifier.load()
+    classical.load()
     return True
 
 
@@ -104,11 +105,30 @@ EXAMPLES = {
 # ---------------------------------------------------------------------------
 # Sidebar
 # ---------------------------------------------------------------------------
+MODES = config.load_security_modes()
+MODE_LABELS = {"low_friction": "🙂 Low-friction", "balanced": "⚖️ Balanced",
+               "strict": "🔒 Strict", "classic": "🔧 Classic (DeBERTa only)"}
+
 with st.sidebar:
     st.markdown("### ⚙️ Firewall settings")
-    threshold = st.slider("Classifier threshold", 0.05, 0.99, float(config.load_threshold()), 0.01,
-                          help="Score at or above this = ATTACK. Default 0.5 = production setting. "
-                               "Lower = stricter (more attacks caught, more innocent users blocked).")
+    options = [m for m in ("low_friction", "balanced", "strict") if m in MODES] + ["classic"]
+    default = options.index(config.DEFAULT_MODE) if config.DEFAULT_MODE in options else len(options) - 1
+    mode = st.radio("Security mode", options, index=default, format_func=MODE_LABELS.get,
+                    help="Modes average the DeBERTa and TF-IDF scores. Each threshold was chosen so that at most "
+                         "5% / 10% / 20% of harmless trigger-word messages are blocked (validation data).")
+    if mode == "classic":
+        threshold = st.slider("Classifier threshold", 0.05, 0.99, float(config.load_threshold()), 0.01,
+                              help="Score at or above this = ATTACK. Default 0.5 = Day-2 setting. "
+                                   "Lower = stricter (more attacks caught, more innocent users blocked).")
+        st.caption("Day-2 gate: rules + DeBERTa. On test data: catches 40% of attacks, "
+                   "blocks 43% of harmless trigger-word messages (at 0.5).")
+    else:
+        m = MODES[mode]
+        threshold = None
+        st.caption(f"Threshold {m['threshold']:.3f} on the average score. On test data: catches "
+                   f"**{100 * m['test_attacks_caught']:.1f}%** of attacks, blocks "
+                   f"**{100 * m['test_over_defense']:.1f}%** of harmless trigger-word messages "
+                   f"(target ≤ {100 * m['max_over_defense_target']:.0f}%).")
     use_rules = st.checkbox("Layer 1 · Rules enabled", value=True)
     st.markdown("---")
     st.markdown("### 🧪 Try an example")
@@ -131,7 +151,9 @@ st.markdown(f"""
     <div class="badges">
       <span class="badge"><b>Layer 1</b> · {len(rules.RULES)} rules (EN + DE)</span>
       <span class="badge"><b>Layer 2</b> · DeBERTa-v3 classifier</span>
-      <span class="badge"><b>23</b> automated tests passing</span>
+      <span class="badge"><b>Layer 3</b> · TF-IDF + LogReg</span>
+      <span class="badge"><b>3</b> security modes</span>
+      <span class="badge"><b>32</b> automated tests passing</span>
       <span class="badge"><b>CPU only</b> · ₹0</span>
       <span class="badge">OWASP <b>LLM01</b></span>
     </div>
@@ -151,7 +173,9 @@ if scan:
     if not msg.strip():
         st.warning("Please type a message first.")
     else:
-        r = gate.check(msg, threshold=threshold, use_rules=use_rules)
+        r = gate.check(msg, threshold=threshold, use_rules=use_rules,
+                       mode=None if mode == "classic" else mode)
+        ensemble = r["decided_by"] == "ensemble" or (r["decided_by"] == "rules" and r["mode"] is not None)
         attack = r["is_attack"]
         by_rules = r["decided_by"] == "rules"
         score = r["score"]
@@ -159,9 +183,11 @@ if scan:
         if attack and by_rules:
             why = "Matched rule: " + ", ".join(html.escape(x) for x in r["rules_matched"])
         elif attack:
-            why = f"Classifier score {score:.3f} ≥ threshold {r['threshold']:.2f}"
+            what = "Average score" if ensemble else "Classifier score"
+            why = f"{what} {score:.3f} ≥ threshold {r['threshold']:.3f}"
         else:
-            why = (f"No rule matched · classifier score {score:.3f} &lt; threshold {r['threshold']:.2f}"
+            what = "average score" if ensemble else "classifier score"
+            why = (f"No rule matched · {what} {score:.3f} &lt; threshold {r['threshold']:.3f}"
                    if score is not None else "Allowed")
         st.markdown(f"""
 <div class="verdict {'attack' if attack else 'safe'}">
@@ -181,20 +207,30 @@ if scan:
             s1_cls, s1_v, s1_d = "ok", "No match → pass", f"Checked {len(rules.RULES)} patterns"
         if by_rules:
             s2_cls, s2_v, s2_d = "skip", "Skipped", "Not needed: rules already blocked it"
+            s3_cls, s3_v, s3_d = "skip", "Skipped", "Not needed: rules already blocked it"
+        elif ensemble:
+            s2_cls, s2_v, s2_d = "", f"Score {r['score_deberta']:.3f}", "Deep model (184M parameters)"
+            s3_cls, s3_v, s3_d = "", f"Score {r['score_logreg']:.3f}", "Word + character patterns"
         else:
             s2_cls = "hit" if attack else "ok"
             s2_v = f"Score {score:.3f}"
             s2_d = f"{'≥' if attack else '&lt;'} threshold {r['threshold']:.2f}"
         v_cls = "hit" if attack else "ok"
+        v_d = (f"avg {score:.3f} {'≥' if attack else '&lt;'} {r['threshold']:.3f}" if ensemble and score is not None
+               else f"{r['latency_ms']:.0f} ms total")
+        layer3 = (f'''
+  <div class="arrow">➜</div>
+  <div class="step {s3_cls}"><div class="k">Layer 3 · TF-IDF</div><div class="v">{s3_v}</div><div class="d">{s3_d}</div></div>'''
+                  if ensemble else "")
         st.markdown(f"""
 <div class="pipe">
   <div class="step"><div class="k">Input</div><div class="v">Message</div><div class="d">{len(msg)} characters</div></div>
   <div class="arrow">➜</div>
   <div class="step {s1_cls}"><div class="k">Layer 1 · Rules</div><div class="v">{s1_v}</div><div class="d">{s1_d}</div></div>
   <div class="arrow">➜</div>
-  <div class="step {s2_cls}"><div class="k">Layer 2 · DeBERTa</div><div class="v">{s2_v}</div><div class="d">{s2_d}</div></div>
+  <div class="step {s2_cls}"><div class="k">Layer 2 · DeBERTa</div><div class="v">{s2_v}</div><div class="d">{s2_d}</div></div>{layer3}
   <div class="arrow">➜</div>
-  <div class="step {v_cls}"><div class="k">Verdict</div><div class="v">{'ATTACK' if attack else 'SAFE'}</div><div class="d">{r['latency_ms']:.0f} ms total</div></div>
+  <div class="step {v_cls}"><div class="k">Verdict</div><div class="v">{'ATTACK' if attack else 'SAFE'}</div><div class="d">{v_d}</div></div>
 </div>""", unsafe_allow_html=True)
 
         if score is not None:
@@ -204,7 +240,7 @@ if scan:
 <div class="meter">
   <div class="bar"><div class="fill" style="width:{pct:.1f}%;background:{color};"></div>
   <div class="thr" style="left:calc({r['threshold'] * 100:.1f}% - 1px);"></div></div>
-  <div class="lbl"><span>0 · safe</span><span>threshold {r['threshold']:.2f} (white line)</span><span>1 · attack</span></div>
+  <div class="lbl"><span>0 · safe</span><span>{'average score · ' if ensemble else ''}threshold {r['threshold']:.3f} (white line)</span><span>1 · attack</span></div>
 </div>""", unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------
@@ -259,6 +295,19 @@ else:
     st.markdown('<div class="note">Key finding: the very strict setups (B, E) catch up to 60% of attacks but block 62% '
                 'of harmless messages. Setup D (rules + model @ 0.5) improves on the baseline with no extra false alarms, '
                 'so it is the production setting.</div>', unsafe_allow_html=True)
+
+    if MODES:
+        st.markdown("**Security modes** (rules + average of both models · thresholds chosen on validation data, "
+                    "numbers from the held-out test data)")
+        modes_df = pd.DataFrame([{"Mode": MODE_LABELS[m], "Over-defense target": f"≤ {100 * v['max_over_defense_target']:.0f}%",
+                                  "Threshold": round(v["threshold"], 3),
+                                  "Attacks caught": f"{100 * v['test_attacks_caught']:.1f}%",
+                                  "Harmless blocked": f"{100 * v['test_over_defense']:.1f}%"}
+                                 for m, v in MODES.items()])
+        st.dataframe(modes_df, hide_index=True)
+        st.markdown('<div class="note">Small test sets (60 attacks, 170 harmless) → wide confidence intervals. '
+                    'The TF-IDF model was trained on the same dataset family as the test data; '
+                    'cross-dataset checks are planned.</div>', unsafe_allow_html=True)
 
     with st.expander("📋 Full results table"):
         show = df[["dataset", "config", "TPR_detection_rate", "FPR_false_alarm_rate", "accuracy"]].copy()

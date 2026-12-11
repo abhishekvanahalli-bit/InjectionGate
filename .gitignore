@@ -21,3 +21,6 @@ desktop.ini
 *.pptx
 linkedin/
 .git/stale-*
+
+# Paper drafts (private until submission)
+paper/

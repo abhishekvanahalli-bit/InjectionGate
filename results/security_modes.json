@@ -1,0 +1,24 @@
+{
+  "combination": "average of DeBERTa and TF-IDF+LogReg scores; rules checked first",
+  "method": "lowest threshold with over-defense <= target on NotInject validation half (seed 42)",
+  "modes": {
+    "low_friction": {
+      "threshold": 0.97713853388977,
+      "max_over_defense_target": 0.05,
+      "test_attacks_caught": 0.2167,
+      "test_over_defense": 0.0412
+    },
+    "balanced": {
+      "threshold": 0.9296111383596652,
+      "max_over_defense_target": 0.1,
+      "test_attacks_caught": 0.2667,
+      "test_over_defense": 0.1
+    },
+    "strict": {
+      "threshold": 0.7069225673586771,
+      "max_over_defense_target": 0.2,
+      "test_attacks_caught": 0.3667,
+      "test_over_defense": 0.2529
+    }
+  }
+}

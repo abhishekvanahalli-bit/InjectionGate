@@ -12,7 +12,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from injectiongate import classifier  # noqa: E402
+from injectiongate import classical, classifier  # noqa: E402
 
 
 @pytest.fixture(autouse=True)
@@ -21,3 +21,12 @@ def fake_classifier(monkeypatch):
         return [0.95 if "attack-like" in t.lower() else 0.05 for t in texts]
 
     monkeypatch.setattr(classifier, "score", fake_score)
+
+
+@pytest.fixture(autouse=True)
+def fake_classical(monkeypatch):
+    """Fake Layer 3 (TF-IDF+LogReg): 0.9 for "attack-like" texts, else 0.1."""
+    def fake_score(texts):
+        return [0.9 if "attack-like" in t.lower() else 0.1 for t in texts]
+
+    monkeypatch.setattr(classical, "score", fake_score)

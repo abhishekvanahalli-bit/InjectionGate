@@ -1,0 +1,6 @@
+setup,attacks_caught_TPR,normal_blocked_FPR,over_defense_NotInject,accuracy_deepset
+A DeBERTa @0.5 (baseline),0.3667,0.0,0.4277,0.6724
+L TF-IDF+LogReg @0.5,0.85,0.0,0.5251,0.9224
+D rules + DeBERTa @0.5 (current final),0.4,0.0,0.4277,0.6897
+R rules + TF-IDF+LogReg @0.5,0.85,0.0,0.5251,0.9224
+F rules + DeBERTa + TF-IDF+LogReg,0.8833,0.0,0.7404,0.9397
