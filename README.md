@@ -40,6 +40,21 @@ Experiments after the first version showed that the DeBERTa scores are almost al
 
 Test data: deepset test (60 attacks) and the NotInject test half (170 messages); small sets, wide confidence intervals. The TF-IDF model is trained on the same dataset family as the test data, so cross-dataset checks are still planned. API: `POST /check {"text": "...", "mode": "balanced"}`.
 
+### Tested on other datasets (nothing retrained)
+Same models and thresholds on three public datasets (`python cross_dataset.py --score`, then `python cross_dataset.py`). Each cell: attacks caught / normal messages blocked.
+
+| Gate | Gandalf (1000 attacks, MIT) | SPML (500+500, MIT) | PromptShield test (500+500, Apache 2.0) |
+|---|---|---|---|
+| Rules + DeBERTa @ 0.5 | 100% / – | 98.6% / 10.4% | 16.4% / 1.4% |
+| Rules + TF-IDF @ 0.5 | 98.6% / – | 96.2% / 16.4% | 100% / **70.2%** |
+| 🙂 Low-friction | 76.6% / – | 64.8% / 0.0% | 16.0% / 1.0% |
+| ⚖️ Balanced | 89.5% / – | 83.2% / **0.0%** | 16.4% / 1.0% |
+| 🔒 Strict | 99.0% / – | 96.6% / 4.6% | 16.4% / 1.0% |
+
+- The TF-IDF model alone does not generalise (70% false alarms on PromptShield); averaging it with DeBERTa keeps false alarms low.
+- Attacks hidden inside app-style prompts (PromptShield) are missed by every setting — indirect injection is the main open problem.
+
+
 ## Data
 | Dataset | Content | Measures |
 |---|---|---|
@@ -100,10 +115,11 @@ baseline_eval.py · tune_and_evaluate.py · api.py · app_streamlit.py
 - Low detection on role-play style attacks.
 - Small test set (116 messages).
 - The ProtectAI model card names some training datasets but also mentions unnamed ones, so overlap with the test data cannot be fully ruled out.
-- Indirect injection (attacks hidden in documents retrieved by a RAG chatbot) is not tested yet.
+- Indirect injection: attacks hidden inside app-style prompts (PromptShield) are caught at most 16% of the time; RAG documents are not tested yet.
+- The TF-IDF layer is trained only on deepset; on its own it does not generalise (see cross-dataset table).
 
 ## Next steps
 - A RAG chatbot with poisoned documents (BIPIA benchmark) for indirect attacks.
 - A small local LLM as a third layer for uncertain cases.
 - A multilingual model, including Indian languages.
-- Cross-dataset tests for the TF-IDF layer, and more data.
+- More training data for the TF-IDF layer from several datasets.

@@ -307,7 +307,41 @@ else:
         st.dataframe(modes_df, hide_index=True)
         st.markdown('<div class="note">Small test sets (60 attacks, 170 harmless) → wide confidence intervals. '
                     'The TF-IDF model was trained on the same dataset family as the test data; '
-                    'cross-dataset checks are planned.</div>', unsafe_allow_html=True)
+                    'see the cross-dataset table below.</div>', unsafe_allow_html=True)
+
+    cross_file = config.RESULTS_DIR / "cross_dataset_metrics.csv"
+    if cross_file.exists():
+        cross = pd.read_csv(cross_file)
+        st.markdown('<div class="sec">Tested on other datasets · nothing retrained</div>', unsafe_allow_html=True)
+        names = {"gandalf": "Gandalf (1000 attacks)", "spml": "SPML (500 + 500)",
+                 "promptshield": "PromptShield (500 + 500)", "deepset_test (in-distribution)": "deepset test (60 + 56)"}
+        gates = {"D rules + DeBERTa @0.5": "Rules + DeBERTa @0.5", "R rules + LogReg @0.5": "Rules + TF-IDF @0.5"}
+
+        def gate_name(setup):
+            if setup in gates:
+                return gates[setup]
+            for m, label in MODE_LABELS.items():
+                if setup.startswith(f"Mode {m} "):
+                    return label
+            return setup
+
+        def cell(r):
+            fpr = "" if pd.isna(r.FPR) else f" · {100 * r.FPR:.1f}%"
+            return f"{100 * r.TPR:.1f}%{fpr}"
+
+        cross["Gate"] = cross.setup.map(gate_name)
+        cross["Dataset"] = cross.dataset.map(lambda d: names.get(d, d))
+        cross["cell"] = cross.apply(cell, axis=1)
+        pivot = cross.pivot(index="Gate", columns="Dataset", values="cell")
+        order = [g for g in ["Rules + DeBERTa @0.5", "Rules + TF-IDF @0.5"] + [MODE_LABELS[m] for m in MODES]
+                 if g in pivot.index]
+        pivot = pivot.loc[order, [names[d] for d in names if names[d] in pivot.columns]]
+        st.markdown("Each cell: **attacks caught · normal messages blocked**")
+        st.dataframe(pivot)
+        st.markdown('<div class="note">What we learned: the TF-IDF model alone did not generalise (it blocked 70% of '
+                    'normal PromptShield prompts), while averaging it with DeBERTa kept false alarms at 0–5%. '
+                    'Weak spot: attacks hidden inside app-style prompts (PromptShield) — every setting caught at most '
+                    '16%. Indirect/RAG injection is the next step.</div>', unsafe_allow_html=True)
 
     with st.expander("📋 Full results table"):
         show = df[["dataset", "config", "TPR_detection_rate", "FPR_false_alarm_rate", "accuracy"]].copy()
