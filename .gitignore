@@ -15,3 +15,9 @@ desktop.ini
 
 # Test cache
 .pytest_cache/
+
+# Personal presentation files and LinkedIn media (keep off GitHub)
+*.docx
+*.pptx
+linkedin/
+.git/stale-*
