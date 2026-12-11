@@ -9,6 +9,9 @@ Security modes (mode="low_friction" | "balanced" | "strict", added after experim
   2. DeBERTa score and 3. TF-IDF+LogReg score (about 1 ms).
   Average of the two >= the mode's threshold -> ATTACK, else SAFE.
   Thresholds come from results/security_modes.json (chosen on NotInject validation data).
+  Exception (after experiment E8): if the text is not in Latin script (e.g. Chinese, Hindi, Russian),
+  the TF-IDF layer cannot read it, so Layer 3 is skipped and DeBERTa alone decides with its own
+  mode threshold from results/thresholds_constrained.json (E5).
 """
 
 import time
@@ -39,13 +42,19 @@ def check(text, threshold=None, use_rules=True, mode=None):
         verdict = "ATTACK" if deberta >= threshold else "SAFE"
         return _result(verdict, "classifier", deberta, threshold, [], t0, mode, deberta=deberta)
 
+    if not classical.covers(text):
+        t_deb = config.load_deberta_mode_thresholds().get(mode, config.DEFAULT_THRESHOLD)
+        verdict = "ATTACK" if deberta >= t_deb else "SAFE"
+        return _result(verdict, "deberta_fallback", deberta, t_deb, [], t0, mode, deberta=deberta,
+                       skipped="non-Latin script: TF-IDF layer not trained on it")
+
     logreg = classical.score([text])[0]
     combined = (deberta + logreg) / 2
     verdict = "ATTACK" if combined >= threshold else "SAFE"
     return _result(verdict, "ensemble", combined, threshold, [], t0, mode, deberta=deberta, logreg=logreg)
 
 
-def _result(verdict, layer, score, threshold, matched, t0, mode, deberta=None, logreg=None):
+def _result(verdict, layer, score, threshold, matched, t0, mode, deberta=None, logreg=None, skipped=None):
     rnd = lambda x: None if x is None else round(float(x), 4)
     return {
         "verdict": verdict,
@@ -58,4 +67,5 @@ def _result(verdict, layer, score, threshold, matched, t0, mode, deberta=None, l
         "mode": mode,
         "score_deberta": rnd(deberta),
         "score_logreg": rnd(logreg),
+        "layer3_skipped": skipped,
     }

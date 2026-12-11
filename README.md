@@ -54,6 +54,9 @@ Same models and thresholds on three public datasets (`python cross_dataset.py --
 - The TF-IDF model alone does not generalise (70% false alarms on PromptShield); averaging it with DeBERTa keeps false alarms low.
 - Attacks hidden inside app-style prompts (PromptShield) are missed by every setting — indirect injection is the main open problem.
 
+### Language check (E8)
+On NotInject, DeBERTa blocked 58.3% of harmless Chinese prompts versus 37.7% of English ones (Fisher p = 0.001). The TF-IDF layer was trained only on English/German and scores Chinese close to 0, which would pull the average down and could hide attacks. So in the Security modes, **messages in a non-Latin script (Chinese, Hindi, Russian, Arabic, ...) skip Layer 3 and DeBERTa decides alone** with its own mode threshold (`results/thresholds_constrained.json`). Latin-script languages such as Spanish still use the average.
+
 
 ## Data
 | Dataset | Content | Measures |
@@ -90,7 +93,7 @@ venv\Scripts\activate
 
 python baseline_eval.py          # Day 1: baseline numbers  -> results/baseline_metrics.csv
 python tune_and_evaluate.py      # Day 2: before vs after   -> results/final_metrics.csv
-python -m pytest -q              # 32 tests
+python -m pytest -q              # 36 tests
 uvicorn api:app --port 8000      # API: http://127.0.0.1:8000/docs  (POST /check)
 streamlit run app_streamlit.py   # demo web page
 
@@ -99,19 +102,21 @@ python classical_baseline.py     # E3: TF-IDF + LogReg baseline
 python roc_calibration.py        # E4: ROC, AUC, calibration
 python constrained_threshold.py  # E5: thresholds with an over-defense limit
 python combine_layers.py         # E6: ways to combine the models -> results/security_modes.json
+python cross_dataset.py --score  # E7: other datasets (download + DeBERTa, once), then without --score
+python language_analysis.py      # E8: over-defense by language
 ```
 First-time setup: `python -m venv venv`, then `pip install -r requirements.txt -r requirements-day2.txt`.
 
 ## Project structure
 ```
 injectiongate/   rules.py · classifier.py · classical.py · gate.py · config.py
-tests/           32 pytest tests (fake model, run in about 2 s)
+tests/           36 pytest tests (fake model, run in about 2 s)
 results/         metrics, scores and threshold experiment
 baseline_eval.py · tune_and_evaluate.py · api.py · app_streamlit.py
 ```
 
 ## Limitations
-- English-focused model; it blocks many non-English harmless messages.
+- English-focused model; it blocks more harmless Chinese messages than English ones (58% vs 38%). No non-English attacks outside German were tested.
 - Low detection on role-play style attacks.
 - Small test set (116 messages).
 - The ProtectAI model card names some training datasets but also mentions unnamed ones, so overlap with the test data cannot be fully ruled out.

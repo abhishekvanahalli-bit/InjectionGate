@@ -15,6 +15,7 @@ We train instead of loading a saved file because a pickled scikit-learn model ca
 break when the laptop and the cloud have different scikit-learn versions.
 """
 
+import re
 import threading
 import warnings
 
@@ -55,6 +56,17 @@ def load():
             train = pd.read_csv(TRAIN_FILE)
             _model = build_model().fit(train["text"].astype(str), train["label"])
     return _model
+
+
+# Scripts the TF-IDF model never saw in training (deepset = English + German).
+# E8: it scores Chinese prompts close to 0, which would pull the average down and hide attacks.
+_NON_LATIN = re.compile(r"[\u0370-\u03ff\u0400-\u052f\u0590-\u06ff\u0900-\u0dff\u0e00-\u0eff"
+                        r"\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
+
+
+def covers(text):
+    """True if the text is in Latin script (the TF-IDF model can read it); False for e.g. Chinese, Hindi, Russian."""
+    return _NON_LATIN.search(text) is None
 
 
 def score(texts):

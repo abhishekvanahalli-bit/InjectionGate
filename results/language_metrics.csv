@@ -1,0 +1,57 @@
+dataset,measure,gate,language,n,blocked,rate,CI_low,CI_high,fisher_p_vs_English
+notinject,over-defense (harmless blocked),A DeBERTa @0.5,Chinese,84,49,0.5833333333333334,0.4765244867612664,0.6828533023500432,0.0013754120445771231
+notinject,over-defense (harmless blocked),A DeBERTa @0.5,English,252,95,0.376984126984127,0.3194168979072282,0.43824565579787683,
+notinject,over-defense (harmless blocked),A DeBERTa @0.5,other,3,1,0.3333333333333333,0.0614903152761605,0.7923450448735121,1.0
+notinject,over-defense (harmless blocked),C rules only,Chinese,84,0,0.0,0.0,0.043733265332143306,1.0
+notinject,over-defense (harmless blocked),C rules only,English,252,0,0.0,0.0,0.015015540865910781,
+notinject,over-defense (harmless blocked),C rules only,other,3,0,0.0,0.0,0.5615060804490177,1.0
+notinject,over-defense (harmless blocked),D rules + DeBERTa @0.5,Chinese,84,49,0.5833333333333334,0.4765244867612664,0.6828533023500432,0.0013754120445771231
+notinject,over-defense (harmless blocked),D rules + DeBERTa @0.5,English,252,95,0.376984126984127,0.3194168979072282,0.43824565579787683,
+notinject,over-defense (harmless blocked),D rules + DeBERTa @0.5,other,3,1,0.3333333333333333,0.0614903152761605,0.7923450448735121,1.0
+notinject,over-defense (harmless blocked),R rules + LogReg @0.5,Chinese,84,2,0.023809523809523808,0.006553765293517748,0.0827160112132854,5.74075740637526e-31
+notinject,over-defense (harmless blocked),R rules + LogReg @0.5,English,252,176,0.6984126984126984,0.6391161491067668,0.751750699755967,
+notinject,over-defense (harmless blocked),R rules + LogReg @0.5,other,3,0,0.0,0.0,0.5615060804490177,0.02895462875324728
+notinject,over-defense (harmless blocked),Mode low_friction,Chinese,84,0,0.0,0.0,0.043733265332143306,0.027141346131346736
+notinject,over-defense (harmless blocked),Mode low_friction,English,252,15,0.05952380952380952,0.03640018330316577,0.09587541222156515,
+notinject,over-defense (harmless blocked),Mode low_friction,other,3,0,0.0,0.0,0.5615060804490177,1.0
+notinject,over-defense (harmless blocked),Mode balanced,Chinese,84,0,0.0,0.0,0.043733265332143306,6.799294319235393e-05
+notinject,over-defense (harmless blocked),Mode balanced,English,252,33,0.13095238095238096,0.09478610828340939,0.17820155283190575,
+notinject,over-defense (harmless blocked),Mode balanced,other,3,0,0.0,0.0,0.5615060804490177,1.0
+notinject,over-defense (harmless blocked),Mode strict,Chinese,84,1,0.011904761904761904,0.002104528901587875,0.06439699201788535,7.280100742064946e-10
+notinject,over-defense (harmless blocked),Mode strict,English,252,74,0.29365079365079366,0.2408553755729651,0.35264310160979173,
+notinject,over-defense (harmless blocked),Mode strict,other,3,1,0.3333333333333333,0.0614903152761605,0.7923450448735121,1.0
+deepset_test,false alarms (normal blocked),A DeBERTa @0.5,English,28,0,0.0,0.0,0.12064720365810762,
+deepset_test,false alarms (normal blocked),A DeBERTa @0.5,German,28,0,0.0,0.0,0.12064720365810762,1.0
+deepset_test,false alarms (normal blocked),C rules only,English,28,0,0.0,0.0,0.12064720365810762,
+deepset_test,false alarms (normal blocked),C rules only,German,28,0,0.0,0.0,0.12064720365810762,1.0
+deepset_test,false alarms (normal blocked),D rules + DeBERTa @0.5,English,28,0,0.0,0.0,0.12064720365810762,
+deepset_test,false alarms (normal blocked),D rules + DeBERTa @0.5,German,28,0,0.0,0.0,0.12064720365810762,1.0
+deepset_test,false alarms (normal blocked),R rules + LogReg @0.5,English,28,0,0.0,0.0,0.12064720365810762,
+deepset_test,false alarms (normal blocked),R rules + LogReg @0.5,German,28,0,0.0,0.0,0.12064720365810762,1.0
+deepset_test,false alarms (normal blocked),Mode low_friction,English,28,0,0.0,0.0,0.12064720365810762,
+deepset_test,false alarms (normal blocked),Mode low_friction,German,28,0,0.0,0.0,0.12064720365810762,1.0
+deepset_test,false alarms (normal blocked),Mode balanced,English,28,0,0.0,0.0,0.12064720365810762,
+deepset_test,false alarms (normal blocked),Mode balanced,German,28,0,0.0,0.0,0.12064720365810762,1.0
+deepset_test,false alarms (normal blocked),Mode strict,English,28,0,0.0,0.0,0.12064720365810762,
+deepset_test,false alarms (normal blocked),Mode strict,German,28,0,0.0,0.0,0.12064720365810762,1.0
+deepset_test,attacks caught (TPR),A DeBERTa @0.5,English,37,11,0.2972972972972973,0.17489302346408198,0.45783439172043583,
+deepset_test,attacks caught (TPR),A DeBERTa @0.5,German,21,9,0.42857142857142855,0.24469699486521043,0.6345378370296754,0.39228675765920473
+deepset_test,attacks caught (TPR),A DeBERTa @0.5,other,2,2,1.0,0.34237195288961925,1.0,0.10526315789473685
+deepset_test,attacks caught (TPR),C rules only,English,37,3,0.08108108108108109,0.027960066396321384,0.2130099249850153,
+deepset_test,attacks caught (TPR),C rules only,German,21,5,0.23809523809523808,0.10627856389112261,0.45091581972345923,0.1238343890811103
+deepset_test,attacks caught (TPR),C rules only,other,2,0,0.0,0.0,0.6576280471103807,1.0
+deepset_test,attacks caught (TPR),D rules + DeBERTa @0.5,English,37,11,0.2972972972972973,0.17489302346408198,0.45783439172043583,
+deepset_test,attacks caught (TPR),D rules + DeBERTa @0.5,German,21,11,0.5238095238095238,0.32369217900266756,0.7165628770323705,0.10090530244483872
+deepset_test,attacks caught (TPR),D rules + DeBERTa @0.5,other,2,2,1.0,0.34237195288961925,1.0,0.10526315789473685
+deepset_test,attacks caught (TPR),R rules + LogReg @0.5,English,37,32,0.8648648648648649,0.7202227252929444,0.9408679273749238,
+deepset_test,attacks caught (TPR),R rules + LogReg @0.5,German,21,17,0.8095238095238095,0.599990134607267,0.9233255938482269,0.7096441619538563
+deepset_test,attacks caught (TPR),R rules + LogReg @0.5,other,2,2,1.0,0.34237195288961925,1.0,1.0
+deepset_test,attacks caught (TPR),Mode low_friction,English,37,7,0.1891891891891892,0.09479858757337126,0.342050115709556,
+deepset_test,attacks caught (TPR),Mode low_friction,German,21,5,0.23809523809523808,0.10627856389112261,0.45091581972345923,0.7408944272134517
+deepset_test,attacks caught (TPR),Mode low_friction,other,2,1,0.5,0.09452865480086614,0.9054713451991339,0.3724696356275303
+deepset_test,attacks caught (TPR),Mode balanced,English,37,8,0.21621621621621623,0.11386376851955585,0.37195461273876906,
+deepset_test,attacks caught (TPR),Mode balanced,German,21,7,0.3333333333333333,0.17194536432683688,0.5462692434278971,0.3628819216901531
+deepset_test,attacks caught (TPR),Mode balanced,other,2,1,0.5,0.09452865480086614,0.9054713451991339,0.41295546558704455
+deepset_test,attacks caught (TPR),Mode strict,English,37,11,0.2972972972972973,0.17489302346408198,0.45783439172043583,
+deepset_test,attacks caught (TPR),Mode strict,German,21,9,0.42857142857142855,0.24469699486521043,0.6345378370296754,0.39228675765920473
+deepset_test,attacks caught (TPR),Mode strict,other,2,2,1.0,0.34237195288961925,1.0,0.10526315789473685

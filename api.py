@@ -37,6 +37,7 @@ class CheckResponse(BaseModel):
     mode: str | None = None
     score_deberta: float | None = None
     score_logreg: float | None = None
+    layer3_skipped: str | None = None
 
 
 @app.get("/health")

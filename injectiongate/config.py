@@ -8,6 +8,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = PROJECT_ROOT / "results"
 THRESHOLD_FILE = RESULTS_DIR / "threshold.json"
 MODES_FILE = RESULTS_DIR / "security_modes.json"  # written by combine_layers.py (E6)
+DEBERTA_MODES_FILE = RESULTS_DIR / "thresholds_constrained.json"  # written by constrained_threshold.py (E5)
 DEFAULT_MODE = "balanced"
 
 MODEL_ID = os.getenv("IG_MODEL", "protectai/deberta-v3-base-prompt-injection-v2")
@@ -38,5 +39,18 @@ def load_security_modes():
     try:
         with open(MODES_FILE, encoding="utf-8") as f:
             return json.load(f)["modes"]
+    except (OSError, KeyError, ValueError):
+        return {}
+
+
+def load_deberta_mode_thresholds():
+    """DeBERTa-only thresholds per mode (E5). Used when the TF-IDF layer cannot read the text (E8).
+
+    Falls back to the default threshold for any mode that is missing.
+    """
+    try:
+        with open(DEBERTA_MODES_FILE, encoding="utf-8") as f:
+            modes = json.load(f)["modes"]
+        return {m: float(v["threshold"]) for m, v in modes.items()}
     except (OSError, KeyError, ValueError):
         return {}

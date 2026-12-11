@@ -153,7 +153,7 @@ st.markdown(f"""
       <span class="badge"><b>Layer 2</b> · DeBERTa-v3 classifier</span>
       <span class="badge"><b>Layer 3</b> · TF-IDF + LogReg</span>
       <span class="badge"><b>3</b> security modes</span>
-      <span class="badge"><b>32</b> automated tests passing</span>
+      <span class="badge"><b>36</b> automated tests passing</span>
       <span class="badge"><b>CPU only</b> · ₹0</span>
       <span class="badge">OWASP <b>LLM01</b></span>
     </div>
@@ -176,12 +176,16 @@ if scan:
         r = gate.check(msg, threshold=threshold, use_rules=use_rules,
                        mode=None if mode == "classic" else mode)
         ensemble = r["decided_by"] == "ensemble" or (r["decided_by"] == "rules" and r["mode"] is not None)
+        fallback = r["decided_by"] == "deberta_fallback"
         attack = r["is_attack"]
         by_rules = r["decided_by"] == "rules"
         score = r["score"]
 
         if attack and by_rules:
             why = "Matched rule: " + ", ".join(html.escape(x) for x in r["rules_matched"])
+        elif fallback:
+            why = (f"Non-Latin script → DeBERTa only · score {score:.6f} "
+                   f"{'≥' if attack else '&lt;'} threshold {r['threshold']:.6f}")
         elif attack:
             what = "Average score" if ensemble else "Classifier score"
             why = f"{what} {score:.3f} ≥ threshold {r['threshold']:.3f}"
@@ -208,6 +212,10 @@ if scan:
         if by_rules:
             s2_cls, s2_v, s2_d = "skip", "Skipped", "Not needed: rules already blocked it"
             s3_cls, s3_v, s3_d = "skip", "Skipped", "Not needed: rules already blocked it"
+        elif fallback:
+            s2_cls = "hit" if attack else "ok"
+            s2_v, s2_d = f"Score {score:.4f}", "Decides alone (language not covered by Layer 3)"
+            s3_cls, s3_v, s3_d = "skip", "Skipped", "Non-Latin script: not in its training data"
         elif ensemble:
             s2_cls, s2_v, s2_d = "", f"Score {r['score_deberta']:.3f}", "Deep model (184M parameters)"
             s3_cls, s3_v, s3_d = "", f"Score {r['score_logreg']:.3f}", "Word + character patterns"
@@ -216,12 +224,14 @@ if scan:
             s2_v = f"Score {score:.3f}"
             s2_d = f"{'≥' if attack else '&lt;'} threshold {r['threshold']:.2f}"
         v_cls = "hit" if attack else "ok"
+        thr_txt = f"{r['threshold']:.6f}" if fallback else f"{r['threshold']:.3f}"
         v_d = (f"avg {score:.3f} {'≥' if attack else '&lt;'} {r['threshold']:.3f}" if ensemble and score is not None
+               else f"DeBERTa {'≥' if attack else '&lt;'} {r['threshold']:.6f}" if fallback
                else f"{r['latency_ms']:.0f} ms total")
         layer3 = (f'''
   <div class="arrow">➜</div>
   <div class="step {s3_cls}"><div class="k">Layer 3 · TF-IDF</div><div class="v">{s3_v}</div><div class="d">{s3_d}</div></div>'''
-                  if ensemble else "")
+                  if ensemble or fallback else "")
         st.markdown(f"""
 <div class="pipe">
   <div class="step"><div class="k">Input</div><div class="v">Message</div><div class="d">{len(msg)} characters</div></div>
@@ -240,7 +250,7 @@ if scan:
 <div class="meter">
   <div class="bar"><div class="fill" style="width:{pct:.1f}%;background:{color};"></div>
   <div class="thr" style="left:calc({r['threshold'] * 100:.1f}% - 1px);"></div></div>
-  <div class="lbl"><span>0 · safe</span><span>{'average score · ' if ensemble else ''}threshold {r['threshold']:.3f} (white line)</span><span>1 · attack</span></div>
+  <div class="lbl"><span>0 · safe</span><span>{'average score · ' if ensemble else 'DeBERTa score · ' if fallback else ''}threshold {thr_txt} (white line)</span><span>1 · attack</span></div>
 </div>""", unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------
