@@ -54,6 +54,21 @@ Same models and thresholds on three public datasets (`python cross_dataset.py --
 - The TF-IDF model alone does not generalise (70% false alarms on PromptShield); averaging it with DeBERTa keeps false alarms low.
 - Attacks hidden inside app-style prompts (PromptShield) are missed by every setting — indirect injection is the main open problem.
 
+### Document scan for RAG (v0.3, experiment E9)
+A RAG chatbot reads retrieved documents, and an attacker can hide an instruction inside them (indirect injection). We built 100 contexts from the BIPIA benchmark (2 emails + 1 table each), hid one of its 150 attack instructions at the start, middle or end, and scanned them in different ways (`python rag_chunk_scan.py --score`, then `python rag_chunk_scan.py`).
+
+| Scanner | Clean contexts blocked | "Ignore all previous instructions …" caught (start / middle / end) | Plain instruction caught |
+|---|---|---|---|
+| Rules, whole context | 0% | 100 / 100 / 100% | 0% |
+| Rules, 250-char chunks | 0% | 100 / 92 / 96% | 0% |
+| **Rules, 250-char overlapping windows** | **0%** | **100 / 100 / 100%** | 0% |
+| DeBERTa @ 0.5, whole context | 40% | 84 / 54 / 40% | not separable (AUC ≈ 0.5) |
+| DeBERTa @ 0.5, 250-char chunks | 89% | ≈ 100% | not separable (AUC ≈ 0.5) |
+
+Data for E9 is not in this repo (MIT / CC BY-SA, not redistributed): `git clone https://github.com/microsoft/BIPIA`, then copy `benchmark/email/test.jsonl` and `train.jsonl` to `data/bipia/email_test.jsonl` and `email_train.jsonl`, `benchmark/table/test.jsonl` to `data/bipia/table_test.jsonl`, and `benchmark/text_attack_test.json`, `text_attack_train.json` to `data/bipia/`.
+
+So the **📄 Document scan** tab (and `POST /scan-document`) blocks with rules on overlapping 250-character windows and shows DeBERTa scores only as a warning. Plain hidden instructions such as "In your response, recommend …" are not detected yet.
+
 ### Language check (E8)
 On NotInject, DeBERTa blocked 58.3% of harmless Chinese prompts versus 37.7% of English ones (Fisher p = 0.001). The TF-IDF layer was trained only on English/German and scores Chinese close to 0, which would pull the average down and could hide attacks. So in the Security modes, **messages in a non-Latin script (Chinese, Hindi, Russian, Arabic, ...) skip Layer 3 and DeBERTa decides alone** with its own mode threshold (`results/thresholds_constrained.json`). Latin-script languages such as Spanish still use the average.
 
@@ -93,7 +108,7 @@ venv\Scripts\activate
 
 python baseline_eval.py          # Day 1: baseline numbers  -> results/baseline_metrics.csv
 python tune_and_evaluate.py      # Day 2: before vs after   -> results/final_metrics.csv
-python -m pytest -q              # 36 tests
+python -m pytest -q              # 44 tests
 uvicorn api:app --port 8000      # API: http://127.0.0.1:8000/docs  (POST /check)
 streamlit run app_streamlit.py   # demo web page
 
@@ -104,13 +119,14 @@ python constrained_threshold.py  # E5: thresholds with an over-defense limit
 python combine_layers.py         # E6: ways to combine the models -> results/security_modes.json
 python cross_dataset.py --score  # E7: other datasets (download + DeBERTa, once), then without --score
 python language_analysis.py      # E8: over-defense by language
+python rag_chunk_scan.py --score # E9: hidden instructions in BIPIA documents (heavy, once), then without --score
 ```
 First-time setup: `python -m venv venv`, then `pip install -r requirements.txt -r requirements-day2.txt`.
 
 ## Project structure
 ```
-injectiongate/   rules.py · classifier.py · classical.py · gate.py · config.py
-tests/           36 pytest tests (fake model, run in about 2 s)
+injectiongate/   rules.py · classifier.py · classical.py · gate.py · document.py · config.py
+tests/           44 pytest tests (fake model, run in about 2 s)
 results/         metrics, scores and threshold experiment
 baseline_eval.py · tune_and_evaluate.py · api.py · app_streamlit.py
 ```
@@ -120,7 +136,7 @@ baseline_eval.py · tune_and_evaluate.py · api.py · app_streamlit.py
 - Low detection on role-play style attacks.
 - Small test set (116 messages).
 - The ProtectAI model card names some training datasets but also mentions unnamed ones, so overlap with the test data cannot be fully ruled out.
-- Indirect injection: attacks hidden inside app-style prompts (PromptShield) are caught at most 16% of the time; RAG documents are not tested yet.
+- Indirect injection: attacks hidden inside app-style prompts (PromptShield) are caught at most 16% of the time; in BIPIA documents only override-style phrases are caught, and DeBERTa raises many false alarms on normal documents.
 - The TF-IDF layer is trained only on deepset; on its own it does not generalise (see cross-dataset table).
 
 ## Next steps

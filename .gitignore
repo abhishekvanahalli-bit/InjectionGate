@@ -24,3 +24,6 @@ linkedin/
 
 # Paper drafts (private until submission)
 paper/
+
+# third-party benchmark files (BIPIA etc.), not redistributed
+data/

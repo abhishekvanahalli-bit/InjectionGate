@@ -1,0 +1,11 @@
+scanner,style,AUC_max_piece
+whole,plain,0.4444
+whole,override,0.60305
+chunks-250,plain,0.49095
+chunks-250,override,0.6539666666666667
+overlap-250,plain,0.5058666666666667
+overlap-250,override,0.6279
+chunks-750,plain,0.5120666666666667
+chunks-750,override,0.7143666666666667
+overlap-750,plain,0.4869166666666667
+overlap-750,override,0.6562666666666667

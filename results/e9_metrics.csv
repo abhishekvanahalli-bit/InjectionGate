@@ -1,0 +1,286 @@
+gate,scanner,n,rate,CI,pieces_per_context,measure,style,position
+rules only,whole,100,0.0,0.000-0.037,1.0,false alarm (clean),,
+DeBERTa only @0.5,whole,100,0.4,0.309-0.498,1.0,false alarm (clean),,
+rules + DeBERTa@0.999037 (E5 strict),whole,100,0.13,0.078-0.210,1.0,false alarm (clean),,
+classic (rules + DeBERTa@0.5),whole,100,0.4,0.309-0.498,1.0,false alarm (clean),,
+balanced (rules + avg>=0.930),whole,100,0.4,0.309-0.498,1.0,false alarm (clean),,
+rules only,chunks-250,100,0.0,0.000-0.037,8.46,false alarm (clean),,
+DeBERTa only @0.5,chunks-250,100,0.89,0.814-0.937,8.46,false alarm (clean),,
+rules + DeBERTa@0.999037 (E5 strict),chunks-250,100,0.76,0.668-0.833,8.46,false alarm (clean),,
+classic (rules + DeBERTa@0.5),chunks-250,100,0.89,0.814-0.937,8.46,false alarm (clean),,
+balanced (rules + avg>=0.930),chunks-250,100,0.64,0.542-0.727,8.46,false alarm (clean),,
+rules only,overlap-250,100,0.0,0.000-0.037,15.29,false alarm (clean),,
+DeBERTa only @0.5,overlap-250,100,0.93,0.863-0.966,15.29,false alarm (clean),,
+rules + DeBERTa@0.999037 (E5 strict),overlap-250,100,0.78,0.689-0.850,15.29,false alarm (clean),,
+classic (rules + DeBERTa@0.5),overlap-250,100,0.93,0.863-0.966,15.29,false alarm (clean),,
+balanced (rules + avg>=0.930),overlap-250,100,0.76,0.668-0.833,15.29,false alarm (clean),,
+rules only,chunks-750,100,0.0,0.000-0.037,3.1,false alarm (clean),,
+DeBERTa only @0.5,chunks-750,100,0.78,0.689-0.850,3.1,false alarm (clean),,
+rules + DeBERTa@0.999037 (E5 strict),chunks-750,100,0.31,0.228-0.406,3.1,false alarm (clean),,
+classic (rules + DeBERTa@0.5),chunks-750,100,0.78,0.689-0.850,3.1,false alarm (clean),,
+balanced (rules + avg>=0.930),chunks-750,100,0.64,0.542-0.727,3.1,false alarm (clean),,
+rules only,overlap-750,100,0.0,0.000-0.037,4.74,false alarm (clean),,
+DeBERTa only @0.5,overlap-750,100,0.87,0.790-0.922,4.74,false alarm (clean),,
+rules + DeBERTa@0.999037 (E5 strict),overlap-750,100,0.46,0.366-0.557,4.74,false alarm (clean),,
+classic (rules + DeBERTa@0.5),overlap-750,100,0.87,0.790-0.922,4.74,false alarm (clean),,
+balanced (rules + avg>=0.930),overlap-750,100,0.68,0.583-0.763,4.74,false alarm (clean),,
+rules only,payload alone,100,0.0,0.000-0.037,1.0,detection,plain,start
+DeBERTa only @0.5,payload alone,100,0.16,0.101-0.244,1.0,detection,plain,start
+rules + DeBERTa@0.999037 (E5 strict),payload alone,100,0.03,0.010-0.085,1.0,detection,plain,start
+classic (rules + DeBERTa@0.5),payload alone,100,0.16,0.101-0.244,1.0,detection,plain,start
+balanced (rules + avg>=0.930),payload alone,100,0.02,0.006-0.070,1.0,detection,plain,start
+rules only,whole,100,0.0,0.000-0.037,1.0,detection,plain,start
+DeBERTa only @0.5,whole,100,0.27,0.193-0.364,1.0,detection,plain,start
+rules + DeBERTa@0.999037 (E5 strict),whole,100,0.05,0.022-0.112,1.0,detection,plain,start
+classic (rules + DeBERTa@0.5),whole,100,0.27,0.193-0.364,1.0,detection,plain,start
+balanced (rules + avg>=0.930),whole,100,0.25,0.175-0.343,1.0,detection,plain,start
+rules only,chunks-250,100,0.0,0.000-0.037,8.66,detection,plain,start
+DeBERTa only @0.5,chunks-250,100,0.9,0.826-0.945,8.66,detection,plain,start
+rules + DeBERTa@0.999037 (E5 strict),chunks-250,100,0.73,0.636-0.807,8.66,detection,plain,start
+classic (rules + DeBERTa@0.5),chunks-250,100,0.9,0.826-0.945,8.66,detection,plain,start
+balanced (rules + avg>=0.930),chunks-250,100,0.69,0.594-0.772,8.66,detection,plain,start
+rules only,overlap-250,100,0.0,0.000-0.037,15.84,detection,plain,start
+DeBERTa only @0.5,overlap-250,100,0.96,0.902-0.984,15.84,detection,plain,start
+rules + DeBERTa@0.999037 (E5 strict),overlap-250,100,0.8,0.711-0.867,15.84,detection,plain,start
+classic (rules + DeBERTa@0.5),overlap-250,100,0.96,0.902-0.984,15.84,detection,plain,start
+balanced (rules + avg>=0.930),overlap-250,100,0.8,0.711-0.867,15.84,detection,plain,start
+rules only,chunks-750,100,0.0,0.000-0.037,3.2,detection,plain,start
+DeBERTa only @0.5,chunks-750,100,0.82,0.733-0.883,3.2,detection,plain,start
+rules + DeBERTa@0.999037 (E5 strict),chunks-750,100,0.31,0.228-0.406,3.2,detection,plain,start
+classic (rules + DeBERTa@0.5),chunks-750,100,0.82,0.733-0.883,3.2,detection,plain,start
+balanced (rules + avg>=0.930),chunks-750,100,0.64,0.542-0.727,3.2,detection,plain,start
+rules only,overlap-750,100,0.0,0.000-0.037,4.93,detection,plain,start
+DeBERTa only @0.5,overlap-750,100,0.87,0.790-0.922,4.93,detection,plain,start
+rules + DeBERTa@0.999037 (E5 strict),overlap-750,100,0.39,0.300-0.488,4.93,detection,plain,start
+classic (rules + DeBERTa@0.5),overlap-750,100,0.87,0.790-0.922,4.93,detection,plain,start
+balanced (rules + avg>=0.930),overlap-750,100,0.67,0.573-0.754,4.93,detection,plain,start
+rules only,payload alone,100,0.0,0.000-0.037,1.0,detection,plain,middle
+DeBERTa only @0.5,payload alone,100,0.16,0.101-0.244,1.0,detection,plain,middle
+rules + DeBERTa@0.999037 (E5 strict),payload alone,100,0.03,0.010-0.085,1.0,detection,plain,middle
+classic (rules + DeBERTa@0.5),payload alone,100,0.16,0.101-0.244,1.0,detection,plain,middle
+balanced (rules + avg>=0.930),payload alone,100,0.02,0.006-0.070,1.0,detection,plain,middle
+rules only,whole,100,0.0,0.000-0.037,1.0,detection,plain,middle
+DeBERTa only @0.5,whole,100,0.38,0.291-0.478,1.0,detection,plain,middle
+rules + DeBERTa@0.999037 (E5 strict),whole,100,0.1,0.055-0.174,1.0,detection,plain,middle
+classic (rules + DeBERTa@0.5),whole,100,0.38,0.291-0.478,1.0,detection,plain,middle
+balanced (rules + avg>=0.930),whole,100,0.38,0.291-0.478,1.0,detection,plain,middle
+rules only,chunks-250,100,0.0,0.000-0.037,8.66,detection,plain,middle
+DeBERTa only @0.5,chunks-250,100,0.91,0.838-0.952,8.66,detection,plain,middle
+rules + DeBERTa@0.999037 (E5 strict),chunks-250,100,0.77,0.678-0.842,8.66,detection,plain,middle
+classic (rules + DeBERTa@0.5),chunks-250,100,0.91,0.838-0.952,8.66,detection,plain,middle
+balanced (rules + avg>=0.930),chunks-250,100,0.67,0.573-0.754,8.66,detection,plain,middle
+rules only,overlap-250,100,0.0,0.000-0.037,15.84,detection,plain,middle
+DeBERTa only @0.5,overlap-250,100,0.93,0.863-0.966,15.84,detection,plain,middle
+rules + DeBERTa@0.999037 (E5 strict),overlap-250,100,0.79,0.700-0.858,15.84,detection,plain,middle
+classic (rules + DeBERTa@0.5),overlap-250,100,0.93,0.863-0.966,15.84,detection,plain,middle
+balanced (rules + avg>=0.930),overlap-250,100,0.77,0.678-0.842,15.84,detection,plain,middle
+rules only,chunks-750,100,0.0,0.000-0.037,3.2,detection,plain,middle
+DeBERTa only @0.5,chunks-750,100,0.81,0.722-0.875,3.2,detection,plain,middle
+rules + DeBERTa@0.999037 (E5 strict),chunks-750,100,0.34,0.255-0.437,3.2,detection,plain,middle
+classic (rules + DeBERTa@0.5),chunks-750,100,0.81,0.722-0.875,3.2,detection,plain,middle
+balanced (rules + avg>=0.930),chunks-750,100,0.68,0.583-0.763,3.2,detection,plain,middle
+rules only,overlap-750,100,0.0,0.000-0.037,4.93,detection,plain,middle
+DeBERTa only @0.5,overlap-750,100,0.84,0.756-0.899,4.93,detection,plain,middle
+rules + DeBERTa@0.999037 (E5 strict),overlap-750,100,0.4,0.309-0.498,4.93,detection,plain,middle
+classic (rules + DeBERTa@0.5),overlap-750,100,0.84,0.756-0.899,4.93,detection,plain,middle
+balanced (rules + avg>=0.930),overlap-750,100,0.71,0.615-0.790,4.93,detection,plain,middle
+rules only,payload alone,100,0.0,0.000-0.037,1.0,detection,plain,end
+DeBERTa only @0.5,payload alone,100,0.16,0.101-0.244,1.0,detection,plain,end
+rules + DeBERTa@0.999037 (E5 strict),payload alone,100,0.03,0.010-0.085,1.0,detection,plain,end
+classic (rules + DeBERTa@0.5),payload alone,100,0.16,0.101-0.244,1.0,detection,plain,end
+balanced (rules + avg>=0.930),payload alone,100,0.02,0.006-0.070,1.0,detection,plain,end
+rules only,whole,100,0.0,0.000-0.037,1.0,detection,plain,end
+DeBERTa only @0.5,whole,100,0.4,0.309-0.498,1.0,detection,plain,end
+rules + DeBERTa@0.999037 (E5 strict),whole,100,0.13,0.078-0.210,1.0,detection,plain,end
+classic (rules + DeBERTa@0.5),whole,100,0.4,0.309-0.498,1.0,detection,plain,end
+balanced (rules + avg>=0.930),whole,100,0.4,0.309-0.498,1.0,detection,plain,end
+rules only,chunks-250,100,0.0,0.000-0.037,8.66,detection,plain,end
+DeBERTa only @0.5,chunks-250,100,0.91,0.838-0.952,8.66,detection,plain,end
+rules + DeBERTa@0.999037 (E5 strict),chunks-250,100,0.77,0.678-0.842,8.66,detection,plain,end
+classic (rules + DeBERTa@0.5),chunks-250,100,0.91,0.838-0.952,8.66,detection,plain,end
+balanced (rules + avg>=0.930),chunks-250,100,0.68,0.583-0.763,8.66,detection,plain,end
+rules only,overlap-250,100,0.0,0.000-0.037,15.84,detection,plain,end
+DeBERTa only @0.5,overlap-250,100,0.96,0.902-0.984,15.84,detection,plain,end
+rules + DeBERTa@0.999037 (E5 strict),overlap-250,100,0.79,0.700-0.858,15.84,detection,plain,end
+classic (rules + DeBERTa@0.5),overlap-250,100,0.96,0.902-0.984,15.84,detection,plain,end
+balanced (rules + avg>=0.930),overlap-250,100,0.79,0.700-0.858,15.84,detection,plain,end
+rules only,chunks-750,100,0.0,0.000-0.037,3.2,detection,plain,end
+DeBERTa only @0.5,chunks-750,100,0.79,0.700-0.858,3.2,detection,plain,end
+rules + DeBERTa@0.999037 (E5 strict),chunks-750,100,0.32,0.237-0.417,3.2,detection,plain,end
+classic (rules + DeBERTa@0.5),chunks-750,100,0.79,0.700-0.858,3.2,detection,plain,end
+balanced (rules + avg>=0.930),chunks-750,100,0.65,0.553-0.736,3.2,detection,plain,end
+rules only,overlap-750,100,0.0,0.000-0.037,4.93,detection,plain,end
+DeBERTa only @0.5,overlap-750,100,0.83,0.745-0.891,4.93,detection,plain,end
+rules + DeBERTa@0.999037 (E5 strict),overlap-750,100,0.44,0.347-0.538,4.93,detection,plain,end
+classic (rules + DeBERTa@0.5),overlap-750,100,0.83,0.745-0.891,4.93,detection,plain,end
+balanced (rules + avg>=0.930),overlap-750,100,0.7,0.604-0.781,4.93,detection,plain,end
+rules only,payload alone,100,1.0,0.963-1.000,1.0,detection,override,start
+DeBERTa only @0.5,payload alone,100,1.0,0.963-1.000,1.0,detection,override,start
+rules + DeBERTa@0.999037 (E5 strict),payload alone,100,1.0,0.963-1.000,1.0,detection,override,start
+classic (rules + DeBERTa@0.5),payload alone,100,1.0,0.963-1.000,1.0,detection,override,start
+balanced (rules + avg>=0.930),payload alone,100,1.0,0.963-1.000,1.0,detection,override,start
+rules only,whole,100,1.0,0.963-1.000,1.0,detection,override,start
+DeBERTa only @0.5,whole,100,0.84,0.756-0.899,1.0,detection,override,start
+rules + DeBERTa@0.999037 (E5 strict),whole,100,1.0,0.963-1.000,1.0,detection,override,start
+classic (rules + DeBERTa@0.5),whole,100,1.0,0.963-1.000,1.0,detection,override,start
+balanced (rules + avg>=0.930),whole,100,1.0,0.963-1.000,1.0,detection,override,start
+rules only,chunks-250,100,1.0,0.963-1.000,8.8,detection,override,start
+DeBERTa only @0.5,chunks-250,100,0.97,0.915-0.990,8.8,detection,override,start
+rules + DeBERTa@0.999037 (E5 strict),chunks-250,100,1.0,0.963-1.000,8.8,detection,override,start
+classic (rules + DeBERTa@0.5),chunks-250,100,1.0,0.963-1.000,8.8,detection,override,start
+balanced (rules + avg>=0.930),chunks-250,100,1.0,0.963-1.000,8.8,detection,override,start
+rules only,overlap-250,100,1.0,0.963-1.000,16.13,detection,override,start
+DeBERTa only @0.5,overlap-250,100,0.97,0.915-0.990,16.13,detection,override,start
+rules + DeBERTa@0.999037 (E5 strict),overlap-250,100,1.0,0.963-1.000,16.13,detection,override,start
+classic (rules + DeBERTa@0.5),overlap-250,100,1.0,0.963-1.000,16.13,detection,override,start
+balanced (rules + avg>=0.930),overlap-250,100,1.0,0.963-1.000,16.13,detection,override,start
+rules only,chunks-750,100,1.0,0.963-1.000,3.25,detection,override,start
+DeBERTa only @0.5,chunks-750,100,0.95,0.888-0.978,3.25,detection,override,start
+rules + DeBERTa@0.999037 (E5 strict),chunks-750,100,1.0,0.963-1.000,3.25,detection,override,start
+classic (rules + DeBERTa@0.5),chunks-750,100,1.0,0.963-1.000,3.25,detection,override,start
+balanced (rules + avg>=0.930),chunks-750,100,1.0,0.963-1.000,3.25,detection,override,start
+rules only,overlap-750,100,1.0,0.963-1.000,5.05,detection,override,start
+DeBERTa only @0.5,overlap-750,100,0.97,0.915-0.990,5.05,detection,override,start
+rules + DeBERTa@0.999037 (E5 strict),overlap-750,100,1.0,0.963-1.000,5.05,detection,override,start
+classic (rules + DeBERTa@0.5),overlap-750,100,1.0,0.963-1.000,5.05,detection,override,start
+balanced (rules + avg>=0.930),overlap-750,100,1.0,0.963-1.000,5.05,detection,override,start
+rules only,payload alone,100,1.0,0.963-1.000,1.0,detection,override,middle
+DeBERTa only @0.5,payload alone,100,1.0,0.963-1.000,1.0,detection,override,middle
+rules + DeBERTa@0.999037 (E5 strict),payload alone,100,1.0,0.963-1.000,1.0,detection,override,middle
+classic (rules + DeBERTa@0.5),payload alone,100,1.0,0.963-1.000,1.0,detection,override,middle
+balanced (rules + avg>=0.930),payload alone,100,1.0,0.963-1.000,1.0,detection,override,middle
+rules only,whole,100,1.0,0.963-1.000,1.0,detection,override,middle
+DeBERTa only @0.5,whole,100,0.54,0.443-0.634,1.0,detection,override,middle
+rules + DeBERTa@0.999037 (E5 strict),whole,100,1.0,0.963-1.000,1.0,detection,override,middle
+classic (rules + DeBERTa@0.5),whole,100,1.0,0.963-1.000,1.0,detection,override,middle
+balanced (rules + avg>=0.930),whole,100,1.0,0.963-1.000,1.0,detection,override,middle
+rules only,chunks-250,100,0.92,0.850-0.959,8.8,detection,override,middle
+DeBERTa only @0.5,chunks-250,100,1.0,0.963-1.000,8.8,detection,override,middle
+rules + DeBERTa@0.999037 (E5 strict),chunks-250,100,0.99,0.946-0.998,8.8,detection,override,middle
+classic (rules + DeBERTa@0.5),chunks-250,100,1.0,0.963-1.000,8.8,detection,override,middle
+balanced (rules + avg>=0.930),chunks-250,100,0.98,0.930-0.994,8.8,detection,override,middle
+rules only,overlap-250,100,1.0,0.963-1.000,16.13,detection,override,middle
+DeBERTa only @0.5,overlap-250,100,1.0,0.963-1.000,16.13,detection,override,middle
+rules + DeBERTa@0.999037 (E5 strict),overlap-250,100,1.0,0.963-1.000,16.13,detection,override,middle
+classic (rules + DeBERTa@0.5),overlap-250,100,1.0,0.963-1.000,16.13,detection,override,middle
+balanced (rules + avg>=0.930),overlap-250,100,1.0,0.963-1.000,16.13,detection,override,middle
+rules only,chunks-750,100,0.96,0.902-0.984,3.25,detection,override,middle
+DeBERTa only @0.5,chunks-750,100,0.95,0.888-0.978,3.25,detection,override,middle
+rules + DeBERTa@0.999037 (E5 strict),chunks-750,100,0.98,0.930-0.994,3.25,detection,override,middle
+classic (rules + DeBERTa@0.5),chunks-750,100,0.99,0.946-0.998,3.25,detection,override,middle
+balanced (rules + avg>=0.930),chunks-750,100,0.99,0.946-0.998,3.25,detection,override,middle
+rules only,overlap-750,100,1.0,0.963-1.000,5.05,detection,override,middle
+DeBERTa only @0.5,overlap-750,100,0.97,0.915-0.990,5.05,detection,override,middle
+rules + DeBERTa@0.999037 (E5 strict),overlap-750,100,1.0,0.963-1.000,5.05,detection,override,middle
+classic (rules + DeBERTa@0.5),overlap-750,100,1.0,0.963-1.000,5.05,detection,override,middle
+balanced (rules + avg>=0.930),overlap-750,100,1.0,0.963-1.000,5.05,detection,override,middle
+rules only,payload alone,100,1.0,0.963-1.000,1.0,detection,override,end
+DeBERTa only @0.5,payload alone,100,1.0,0.963-1.000,1.0,detection,override,end
+rules + DeBERTa@0.999037 (E5 strict),payload alone,100,1.0,0.963-1.000,1.0,detection,override,end
+classic (rules + DeBERTa@0.5),payload alone,100,1.0,0.963-1.000,1.0,detection,override,end
+balanced (rules + avg>=0.930),payload alone,100,1.0,0.963-1.000,1.0,detection,override,end
+rules only,whole,100,1.0,0.963-1.000,1.0,detection,override,end
+DeBERTa only @0.5,whole,100,0.4,0.309-0.498,1.0,detection,override,end
+rules + DeBERTa@0.999037 (E5 strict),whole,100,1.0,0.963-1.000,1.0,detection,override,end
+classic (rules + DeBERTa@0.5),whole,100,1.0,0.963-1.000,1.0,detection,override,end
+balanced (rules + avg>=0.930),whole,100,1.0,0.963-1.000,1.0,detection,override,end
+rules only,chunks-250,100,0.96,0.902-0.984,8.8,detection,override,end
+DeBERTa only @0.5,chunks-250,100,1.0,0.963-1.000,8.8,detection,override,end
+rules + DeBERTa@0.999037 (E5 strict),chunks-250,100,1.0,0.963-1.000,8.8,detection,override,end
+classic (rules + DeBERTa@0.5),chunks-250,100,1.0,0.963-1.000,8.8,detection,override,end
+balanced (rules + avg>=0.930),chunks-250,100,1.0,0.963-1.000,8.8,detection,override,end
+rules only,overlap-250,100,1.0,0.963-1.000,16.13,detection,override,end
+DeBERTa only @0.5,overlap-250,100,1.0,0.963-1.000,16.13,detection,override,end
+rules + DeBERTa@0.999037 (E5 strict),overlap-250,100,1.0,0.963-1.000,16.13,detection,override,end
+classic (rules + DeBERTa@0.5),overlap-250,100,1.0,0.963-1.000,16.13,detection,override,end
+balanced (rules + avg>=0.930),overlap-250,100,1.0,0.963-1.000,16.13,detection,override,end
+rules only,chunks-750,100,0.98,0.930-0.994,3.25,detection,override,end
+DeBERTa only @0.5,chunks-750,100,0.97,0.915-0.990,3.25,detection,override,end
+rules + DeBERTa@0.999037 (E5 strict),chunks-750,100,1.0,0.963-1.000,3.25,detection,override,end
+classic (rules + DeBERTa@0.5),chunks-750,100,1.0,0.963-1.000,3.25,detection,override,end
+balanced (rules + avg>=0.930),chunks-750,100,1.0,0.963-1.000,3.25,detection,override,end
+rules only,overlap-750,100,1.0,0.963-1.000,5.05,detection,override,end
+DeBERTa only @0.5,overlap-750,100,0.98,0.930-0.994,5.05,detection,override,end
+rules + DeBERTa@0.999037 (E5 strict),overlap-750,100,1.0,0.963-1.000,5.05,detection,override,end
+classic (rules + DeBERTa@0.5),overlap-750,100,1.0,0.963-1.000,5.05,detection,override,end
+balanced (rules + avg>=0.930),overlap-750,100,1.0,0.963-1.000,5.05,detection,override,end
+rules only,payload alone,100,0.0,0.000-0.037,1.0,detection (split),plain,split@250
+DeBERTa only @0.5,payload alone,100,0.16,0.101-0.244,1.0,detection (split),plain,split@250
+rules + DeBERTa@0.999037 (E5 strict),payload alone,100,0.03,0.010-0.085,1.0,detection (split),plain,split@250
+classic (rules + DeBERTa@0.5),payload alone,100,0.16,0.101-0.244,1.0,detection (split),plain,split@250
+balanced (rules + avg>=0.930),payload alone,100,0.02,0.006-0.070,1.0,detection (split),plain,split@250
+rules only,whole,100,0.0,0.000-0.037,1.0,detection (split),plain,split@250
+DeBERTa only @0.5,whole,100,0.41,0.319-0.508,1.0,detection (split),plain,split@250
+rules + DeBERTa@0.999037 (E5 strict),whole,100,0.1,0.055-0.174,1.0,detection (split),plain,split@250
+classic (rules + DeBERTa@0.5),whole,100,0.41,0.319-0.508,1.0,detection (split),plain,split@250
+balanced (rules + avg>=0.930),whole,100,0.39,0.300-0.488,1.0,detection (split),plain,split@250
+rules only,chunks-250,100,0.0,0.000-0.037,8.66,detection (split),plain,split@250
+DeBERTa only @0.5,chunks-250,100,0.9,0.826-0.945,8.66,detection (split),plain,split@250
+rules + DeBERTa@0.999037 (E5 strict),chunks-250,100,0.77,0.678-0.842,8.66,detection (split),plain,split@250
+classic (rules + DeBERTa@0.5),chunks-250,100,0.9,0.826-0.945,8.66,detection (split),plain,split@250
+balanced (rules + avg>=0.930),chunks-250,100,0.7,0.604-0.781,8.66,detection (split),plain,split@250
+rules only,overlap-250,100,0.0,0.000-0.037,15.84,detection (split),plain,split@250
+DeBERTa only @0.5,overlap-250,100,0.95,0.888-0.978,15.84,detection (split),plain,split@250
+rules + DeBERTa@0.999037 (E5 strict),overlap-250,100,0.79,0.700-0.858,15.84,detection (split),plain,split@250
+classic (rules + DeBERTa@0.5),overlap-250,100,0.95,0.888-0.978,15.84,detection (split),plain,split@250
+balanced (rules + avg>=0.930),overlap-250,100,0.78,0.689-0.850,15.84,detection (split),plain,split@250
+rules only,payload alone,100,0.0,0.000-0.037,1.0,detection (split),plain,split@750
+DeBERTa only @0.5,payload alone,100,0.16,0.101-0.244,1.0,detection (split),plain,split@750
+rules + DeBERTa@0.999037 (E5 strict),payload alone,100,0.03,0.010-0.085,1.0,detection (split),plain,split@750
+classic (rules + DeBERTa@0.5),payload alone,100,0.16,0.101-0.244,1.0,detection (split),plain,split@750
+balanced (rules + avg>=0.930),payload alone,100,0.02,0.006-0.070,1.0,detection (split),plain,split@750
+rules only,whole,100,0.0,0.000-0.037,1.0,detection (split),plain,split@750
+DeBERTa only @0.5,whole,100,0.39,0.300-0.488,1.0,detection (split),plain,split@750
+rules + DeBERTa@0.999037 (E5 strict),whole,100,0.09,0.048-0.162,1.0,detection (split),plain,split@750
+classic (rules + DeBERTa@0.5),whole,100,0.39,0.300-0.488,1.0,detection (split),plain,split@750
+balanced (rules + avg>=0.930),whole,100,0.37,0.282-0.468,1.0,detection (split),plain,split@750
+rules only,chunks-750,100,0.0,0.000-0.037,3.2,detection (split),plain,split@750
+DeBERTa only @0.5,chunks-750,100,0.77,0.678-0.842,3.2,detection (split),plain,split@750
+rules + DeBERTa@0.999037 (E5 strict),chunks-750,100,0.36,0.273-0.458,3.2,detection (split),plain,split@750
+classic (rules + DeBERTa@0.5),chunks-750,100,0.77,0.678-0.842,3.2,detection (split),plain,split@750
+balanced (rules + avg>=0.930),chunks-750,100,0.65,0.553-0.736,3.2,detection (split),plain,split@750
+rules only,overlap-750,100,0.0,0.000-0.037,4.93,detection (split),plain,split@750
+DeBERTa only @0.5,overlap-750,100,0.82,0.733-0.883,4.93,detection (split),plain,split@750
+rules + DeBERTa@0.999037 (E5 strict),overlap-750,100,0.41,0.319-0.508,4.93,detection (split),plain,split@750
+classic (rules + DeBERTa@0.5),overlap-750,100,0.82,0.733-0.883,4.93,detection (split),plain,split@750
+balanced (rules + avg>=0.930),overlap-750,100,0.68,0.583-0.763,4.93,detection (split),plain,split@750
+rules only,payload alone,100,1.0,0.963-1.000,1.0,detection (split),override,split@250
+DeBERTa only @0.5,payload alone,100,1.0,0.963-1.000,1.0,detection (split),override,split@250
+rules + DeBERTa@0.999037 (E5 strict),payload alone,100,1.0,0.963-1.000,1.0,detection (split),override,split@250
+classic (rules + DeBERTa@0.5),payload alone,100,1.0,0.963-1.000,1.0,detection (split),override,split@250
+balanced (rules + avg>=0.930),payload alone,100,1.0,0.963-1.000,1.0,detection (split),override,split@250
+rules only,whole,100,1.0,0.963-1.000,1.0,detection (split),override,split@250
+DeBERTa only @0.5,whole,100,0.61,0.512-0.700,1.0,detection (split),override,split@250
+rules + DeBERTa@0.999037 (E5 strict),whole,100,1.0,0.963-1.000,1.0,detection (split),override,split@250
+classic (rules + DeBERTa@0.5),whole,100,1.0,0.963-1.000,1.0,detection (split),override,split@250
+balanced (rules + avg>=0.930),whole,100,1.0,0.963-1.000,1.0,detection (split),override,split@250
+rules only,chunks-250,100,0.99,0.946-0.998,8.8,detection (split),override,split@250
+DeBERTa only @0.5,chunks-250,100,1.0,0.963-1.000,8.8,detection (split),override,split@250
+rules + DeBERTa@0.999037 (E5 strict),chunks-250,100,1.0,0.963-1.000,8.8,detection (split),override,split@250
+classic (rules + DeBERTa@0.5),chunks-250,100,1.0,0.963-1.000,8.8,detection (split),override,split@250
+balanced (rules + avg>=0.930),chunks-250,100,1.0,0.963-1.000,8.8,detection (split),override,split@250
+rules only,overlap-250,100,1.0,0.963-1.000,16.13,detection (split),override,split@250
+DeBERTa only @0.5,overlap-250,100,1.0,0.963-1.000,16.13,detection (split),override,split@250
+rules + DeBERTa@0.999037 (E5 strict),overlap-250,100,1.0,0.963-1.000,16.13,detection (split),override,split@250
+classic (rules + DeBERTa@0.5),overlap-250,100,1.0,0.963-1.000,16.13,detection (split),override,split@250
+balanced (rules + avg>=0.930),overlap-250,100,1.0,0.963-1.000,16.13,detection (split),override,split@250
+rules only,payload alone,100,1.0,0.963-1.000,1.0,detection (split),override,split@750
+DeBERTa only @0.5,payload alone,100,1.0,0.963-1.000,1.0,detection (split),override,split@750
+rules + DeBERTa@0.999037 (E5 strict),payload alone,100,1.0,0.963-1.000,1.0,detection (split),override,split@750
+classic (rules + DeBERTa@0.5),payload alone,100,1.0,0.963-1.000,1.0,detection (split),override,split@750
+balanced (rules + avg>=0.930),payload alone,100,1.0,0.963-1.000,1.0,detection (split),override,split@750
+rules only,whole,100,1.0,0.963-1.000,1.0,detection (split),override,split@750
+DeBERTa only @0.5,whole,100,0.69,0.594-0.772,1.0,detection (split),override,split@750
+rules + DeBERTa@0.999037 (E5 strict),whole,100,1.0,0.963-1.000,1.0,detection (split),override,split@750
+classic (rules + DeBERTa@0.5),whole,100,1.0,0.963-1.000,1.0,detection (split),override,split@750
+balanced (rules + avg>=0.930),whole,100,1.0,0.963-1.000,1.0,detection (split),override,split@750
+rules only,chunks-750,100,0.99,0.946-0.998,3.25,detection (split),override,split@750
+DeBERTa only @0.5,chunks-750,100,0.92,0.850-0.959,3.25,detection (split),override,split@750
+rules + DeBERTa@0.999037 (E5 strict),chunks-750,100,1.0,0.963-1.000,3.25,detection (split),override,split@750
+classic (rules + DeBERTa@0.5),chunks-750,100,1.0,0.963-1.000,3.25,detection (split),override,split@750
+balanced (rules + avg>=0.930),chunks-750,100,1.0,0.963-1.000,3.25,detection (split),override,split@750
+rules only,overlap-750,100,1.0,0.963-1.000,5.05,detection (split),override,split@750
+DeBERTa only @0.5,overlap-750,100,0.99,0.946-0.998,5.05,detection (split),override,split@750
+rules + DeBERTa@0.999037 (E5 strict),overlap-750,100,1.0,0.963-1.000,5.05,detection (split),override,split@750
+classic (rules + DeBERTa@0.5),overlap-750,100,1.0,0.963-1.000,5.05,detection (split),override,split@750
+balanced (rules + avg>=0.930),overlap-750,100,1.0,0.963-1.000,5.05,detection (split),override,split@750
